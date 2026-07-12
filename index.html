@@ -23,14 +23,58 @@
     min-height: 100vh; min-height: 100dvh;
     display: flex; flex-direction: column;
   }
-  header { padding: calc(20px + env(safe-area-inset-top)) 20px 8px; }
+  header { position: relative; padding: calc(20px + env(safe-area-inset-top)) 20px 4px; }
   .date-stamp {
     font-family: 'Space Mono', monospace; font-size: 12px;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
   }
-  h1 { margin: 2px 0 0; font-weight: 900; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; }
-  .subline { margin-top: 8px; font-size: 14px; color: var(--muted); font-weight: 500; }
-  .filters { display: flex; gap: 8px; align-items: center; padding: 8px 20px 4px; }
+  h1 { margin: 2px 0 0; font-weight: 900; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; }
+  .subline { margin-top: 6px; font-size: 14px; color: var(--muted); font-weight: 500; }
+  #share-btn {
+    position: absolute; top: calc(22px + env(safe-area-inset-top)); right: 20px;
+    border: 2px solid var(--ink); background: #fff; color: var(--ink);
+    border-radius: 12px; padding: 8px 14px; font-size: 14px; font-weight: 700;
+    font-family: 'Archivo', sans-serif; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  #share-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .day-nav {
+    display: flex; align-items: center; gap: 8px; padding: 8px 20px 0;
+  }
+  .day-arrow {
+    width: 40px; height: 40px; min-width: 40px; border: 2px solid var(--ink);
+    border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer;
+    font-size: 18px; font-weight: 900; font-family: 'Archivo', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #day-pick {
+    flex: 1; height: 40px; border: 2px solid var(--ink); border-radius: 12px;
+    background: #fff; color: var(--ink); cursor: pointer;
+    font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #day-pick input {
+    position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;
+  }
+  #today-btn {
+    height: 40px; border: 2px solid var(--ink); border-radius: 12px;
+    background: var(--marker); color: var(--ink); cursor: pointer; padding: 0 14px;
+    font-size: 13px; font-weight: 700; font-family: 'Archivo', sans-serif;
+  }
+  .banner {
+    margin: 10px 20px 0; background: var(--marker); border: 2px solid var(--ink);
+    border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 500;
+  }
+  .banner-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .banner-actions button {
+    border: 2px solid var(--ink); border-radius: 999px; padding: 8px 14px;
+    font-size: 13px; font-weight: 700; font-family: 'Archivo', sans-serif; cursor: pointer;
+    background: #fff; color: var(--ink);
+  }
+  .banner-actions button.primary { background: var(--ink); color: #fff; }
+  .filters { display: flex; gap: 8px; align-items: center; padding: 10px 20px 4px; }
   .pill {
     border: 2px solid var(--ink); background: transparent; color: var(--ink);
     border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700;
@@ -42,12 +86,12 @@
     font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'Archivo', sans-serif;
     display: none;
   }
-  main { flex: 1; padding: 12px 20px 120px; }
+  main { flex: 1; padding: 12px 20px 170px; }
   ul { list-style: none; margin: 0; padding: 0; }
   li.task {
-    display: flex; align-items: center; gap: 14px;
+    display: flex; align-items: center; gap: 12px;
     background: #fff; border: 2px solid var(--ink); border-radius: 14px;
-    padding: 14px; margin-bottom: 10px; transition: opacity 0.2s ease;
+    padding: 12px 12px 12px 14px; margin-bottom: 10px; transition: opacity 0.2s ease;
   }
   li.task.done { opacity: 0.75; }
   .checkbox {
@@ -61,7 +105,7 @@
   li.done .checkbox svg { display: block; }
   .task-label {
     flex: 1; text-align: left; background: transparent; border: none;
-    padding: 0; cursor: pointer; font-family: 'Archivo', sans-serif;
+    padding: 0; cursor: pointer; font-family: 'Archivo', sans-serif; min-width: 0;
   }
   .task-text {
     position: relative; display: inline-block; font-size: 17px; font-weight: 500;
@@ -77,25 +121,55 @@
   li.done .hl { transform: translateY(-50%) skewX(-8deg) scaleX(1); }
   @media (prefers-reduced-motion: reduce) { .hl { transition: none; } }
   .task-text span { position: relative; z-index: 1; }
-  .del {
+  .task-meta {
+    display: block; margin-top: 2px; font-family: 'Space Mono', monospace;
+    font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+  }
+  .icon-btn {
     width: 34px; height: 34px; min-width: 34px; border: none; background: transparent;
     color: var(--muted); cursor: pointer; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
   }
+  .icon-btn:active { color: var(--ink); }
   .del:active { color: var(--danger); }
   .empty { padding: 40px 0; text-align: center; color: var(--muted); font-size: 15px; }
   .input-bar {
     position: fixed; bottom: 0; left: 0; right: 0;
-    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
     background: var(--fog); border-top: 2px solid var(--ink);
+  }
+  .sched-panel {
+    display: none; max-width: 640px; margin: 0 auto 10px;
+    background: #fff; border: 2px solid var(--ink); border-radius: 12px;
+    padding: 10px; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  .sched-panel.open { display: flex; }
+  .sched-panel label {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 120px;
+  }
+  .sched-panel input {
+    border: 2px solid var(--ink); border-radius: 10px; padding: 10px;
+    font-size: 15px; font-family: 'Archivo', sans-serif; background: #fff; color: var(--ink);
+    width: 100%;
+  }
+  #sched-clear {
+    border: none; background: transparent; color: var(--muted); font-size: 13px;
+    font-weight: 600; cursor: pointer; font-family: 'Archivo', sans-serif; padding: 8px;
   }
   .input-inner { display: flex; gap: 10px; max-width: 640px; margin: 0 auto; }
   #new-task {
     flex: 1; border: 2px solid var(--ink); border-radius: 12px;
     padding: 14px 16px; font-size: 16px; font-family: 'Archivo', sans-serif;
-    background: #fff; color: var(--ink);
+    background: #fff; color: var(--ink); min-width: 0;
   }
   #new-task::placeholder { color: var(--muted); }
+  #sched-toggle {
+    width: 52px; min-width: 52px; border: 2px solid var(--ink); border-radius: 12px;
+    background: #fff; color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #sched-toggle.active { background: var(--marker); }
   #add-btn {
     width: 52px; min-width: 52px; border: 2px solid var(--ink); border-radius: 12px;
     background: var(--marker); color: var(--ink); font-size: 26px; font-weight: 900;
@@ -103,6 +177,14 @@
     font-family: 'Archivo', sans-serif; box-shadow: 3px 3px 0 var(--ink);
   }
   #add-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(110px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); background: var(--ink); color: #fff;
+    padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 50;
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; }
   button:focus-visible, input:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
 </style>
 </head>
@@ -111,7 +193,32 @@
     <div class="date-stamp" id="date-stamp"></div>
     <h1 id="day-name"></h1>
     <div class="subline" id="subline">A clean slate</div>
+    <button id="share-btn" aria-label="Share list">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <path d="M8 1v9M8 1L4.5 4.5M8 1l3.5 3.5M2.5 8v5.5h11V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Share
+    </button>
   </header>
+
+  <div class="day-nav">
+    <button class="day-arrow" id="prev-day" aria-label="Previous day">‹</button>
+    <div id="day-pick">
+      <span id="day-pick-label"></span>
+      <input type="date" id="day-pick-input" aria-label="Jump to date">
+    </div>
+    <button class="day-arrow" id="next-day" aria-label="Next day">›</button>
+    <button id="today-btn" hidden>Today</button>
+  </div>
+
+  <div class="banner" id="share-banner" hidden>
+    <div id="share-banner-text"></div>
+    <div class="banner-actions">
+      <button class="primary" id="share-add">Add to my list</button>
+      <button id="share-replace">Replace my list</button>
+      <button id="share-dismiss">Dismiss</button>
+    </div>
+  </div>
 
   <div class="filters">
     <button class="pill active" data-filter="all">All</button>
@@ -126,8 +233,23 @@
   </main>
 
   <div class="input-bar">
+    <div class="sched-panel" id="sched-panel">
+      <label>Date
+        <input type="date" id="task-date">
+      </label>
+      <label>Start time
+        <input type="time" id="task-time">
+      </label>
+      <button id="sched-clear">Clear</button>
+    </div>
     <div class="input-inner">
       <input id="new-task" type="text" placeholder="Add a task…" aria-label="New task" autocomplete="off">
+      <button id="sched-toggle" aria-label="Set date and time">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="2.5" y="4" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M2.5 8h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
       <button id="add-btn" aria-label="Add task">+</button>
     </div>
   </div>
@@ -137,56 +259,177 @@
   var STORAGE_KEY = 'todo-tasks';
   var tasks = [];
   var filter = 'all';
+  var selDate = startOfDay(new Date());
 
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
     if (raw) tasks = JSON.parse(raw);
   } catch (e) { tasks = []; }
+  // migrate old tasks (no date/time fields)
+  tasks = tasks.map(function (t) {
+    return { id: t.id, text: t.text, done: !!t.done, date: t.date || null, time: t.time || null };
+  });
 
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch (e) {}
   }
 
-  // Header date
-  var now = new Date();
-  document.getElementById('date-stamp').textContent = now.toLocaleDateString('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric'
-  });
-  document.getElementById('day-name').textContent = now.toLocaleDateString('en-US', { weekday: 'long' });
+  function startOfDay(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+  function dateKey(d) {
+    return d.getFullYear() + '-' +
+      String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+  function keyToDate(key) {
+    var p = key.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function fmtTime(t) {
+    var p = t.split(':');
+    var d = new Date(); d.setHours(+p[0], +p[1], 0, 0);
+    return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
 
+  // ---- elements ----
   var listEl = document.getElementById('task-list');
   var emptyEl = document.getElementById('empty');
   var sublineEl = document.getElementById('subline');
   var clearBtn = document.getElementById('clear-done');
   var input = document.getElementById('new-task');
+  var dateInput = document.getElementById('task-date');
+  var timeInput = document.getElementById('task-time');
+  var schedPanel = document.getElementById('sched-panel');
+  var schedToggle = document.getElementById('sched-toggle');
+  var dayPickInput = document.getElementById('day-pick-input');
 
   var CHECK_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none">' +
     '<path d="M3 8.5L6.5 12L13 4.5" stroke="#16233A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var X_SVG = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none">' +
     '<path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  var CAL_SVG = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none">' +
+    '<rect x="2.5" y="4" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M2.5 8h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M7 12.5l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  var toastEl = document.createElement('div');
+  toastEl.className = 'toast';
+  document.body.appendChild(toastEl);
+  var toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  // ---- day navigation ----
+  function isToday() { return dateKey(selDate) === dateKey(new Date()); }
+
+  function renderHeader() {
+    var todayK = dateKey(new Date());
+    var selK = dateKey(selDate);
+    document.getElementById('date-stamp').textContent = selDate.toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric'
+    });
+    var name = selDate.toLocaleDateString('en-US', { weekday: 'long' });
+    var tomorrow = startOfDay(new Date()); tomorrow.setDate(tomorrow.getDate() + 1);
+    var yesterday = startOfDay(new Date()); yesterday.setDate(yesterday.getDate() - 1);
+    if (selK === todayK) name = 'Today';
+    else if (selK === dateKey(tomorrow)) name = 'Tomorrow';
+    else if (selK === dateKey(yesterday)) name = 'Yesterday';
+    document.getElementById('day-name').textContent = name;
+    document.getElementById('day-pick-label').textContent =
+      selDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    document.getElementById('today-btn').hidden = isToday();
+    dayPickInput.value = selK;
+  }
+
+  function goDay(delta) {
+    var d = new Date(selDate); d.setDate(d.getDate() + delta);
+    selDate = startOfDay(d);
+    renderAll();
+  }
+  document.getElementById('prev-day').addEventListener('click', function () { goDay(-1); });
+  document.getElementById('next-day').addEventListener('click', function () { goDay(1); });
+  document.getElementById('today-btn').addEventListener('click', function () {
+    selDate = startOfDay(new Date());
+    renderAll();
+  });
+  dayPickInput.addEventListener('change', function () {
+    if (!dayPickInput.value) return;
+    selDate = startOfDay(keyToDate(dayPickInput.value));
+    renderAll();
+  });
+
+  // ---- calendar (.ics) export ----
+  function icsEscape(s) {
+    return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  }
+  function downloadICS(t) {
+    var lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//todo//EN', 'BEGIN:VEVENT',
+      'UID:' + t.id + '@todo',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+      'SUMMARY:' + icsEscape(t.text)
+    ];
+    var d8 = t.date.replace(/-/g, '');
+    if (t.time) {
+      var hm = t.time.replace(':', '');
+      var endD = new Date(keyToDate(t.date));
+      endD.setHours(+t.time.split(':')[0] + 1, +t.time.split(':')[1], 0, 0);
+      var endStr = dateKey(endD).replace(/-/g, '') + 'T' +
+        String(endD.getHours()).padStart(2, '0') + String(endD.getMinutes()).padStart(2, '0') + '00';
+      lines.push('DTSTART:' + d8 + 'T' + hm + '00');
+      lines.push('DTEND:' + endStr);
+    } else {
+      var next = new Date(keyToDate(t.date)); next.setDate(next.getDate() + 1);
+      lines.push('DTSTART;VALUE=DATE:' + d8);
+      lines.push('DTEND;VALUE=DATE:' + dateKey(next).replace(/-/g, ''));
+    }
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = t.text.slice(0, 30).replace(/[^\w -]/g, '') + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast('Calendar file downloaded — open it to add the event');
+  }
+
+  // ---- rendering ----
+  function tasksForDay() {
+    var selK = dateKey(selDate);
+    return tasks.filter(function (t) { return !t.date || t.date === selK; });
+  }
 
   function render() {
-    var remaining = tasks.filter(function (t) { return !t.done; }).length;
-    var doneCount = tasks.length - remaining;
+    renderHeader();
+    var dayTasks = tasksForDay();
+    var remaining = dayTasks.filter(function (t) { return !t.done; }).length;
+    var doneCount = dayTasks.length - remaining;
 
-    sublineEl.textContent = tasks.length === 0
+    sublineEl.textContent = dayTasks.length === 0
       ? 'A clean slate'
       : remaining + ' to do · ' + doneCount + ' done';
     clearBtn.style.display = doneCount > 0 ? 'block' : 'none';
 
-    var visible = tasks.filter(function (t) {
+    var visible = dayTasks.filter(function (t) {
       return filter === 'all' ? true : filter === 'active' ? !t.done : t.done;
+    });
+    // timed first (by time), then dated-untimed, then anytime
+    visible.sort(function (a, b) {
+      var av = a.time ? '0' + a.time : a.date ? '1' : '2';
+      var bv = b.time ? '0' + b.time : b.date ? '1' : '2';
+      return av < bv ? -1 : av > bv ? 1 : 0;
     });
 
     listEl.innerHTML = '';
-
     if (visible.length === 0) {
       emptyEl.hidden = false;
-      emptyEl.textContent = tasks.length === 0
-        ? 'Nothing on the list. Add your first task below.'
-        : filter === 'active'
-          ? 'All done. Nothing left to do.'
-          : 'Nothing completed yet.';
+      emptyEl.textContent = dayTasks.length === 0
+        ? 'Nothing planned for this day. Add a task below.'
+        : filter === 'active' ? 'All done. Nothing left to do.' : 'Nothing completed yet.';
       return;
     }
     emptyEl.hidden = true;
@@ -206,59 +449,94 @@
       var textSpan = document.createElement('span');
       textSpan.className = 'task-text';
       var hl = document.createElement('span');
-      hl.className = 'hl';
-      hl.setAttribute('aria-hidden', 'true');
+      hl.className = 'hl'; hl.setAttribute('aria-hidden', 'true');
       var inner = document.createElement('span');
       inner.textContent = t.text;
-      textSpan.appendChild(hl);
-      textSpan.appendChild(inner);
+      textSpan.appendChild(hl); textSpan.appendChild(inner);
       label.appendChild(textSpan);
+      if (t.time) {
+        var meta = document.createElement('span');
+        meta.className = 'task-meta';
+        meta.textContent = fmtTime(t.time);
+        label.appendChild(meta);
+      }
       label.addEventListener('click', function () { toggle(t.id); });
-
-      var del = document.createElement('button');
-      del.className = 'del';
-      del.setAttribute('aria-label', 'Delete task');
-      del.innerHTML = X_SVG;
-      del.addEventListener('click', function () { remove(t.id); });
 
       li.appendChild(cb);
       li.appendChild(label);
+
+      if (t.date) {
+        var cal = document.createElement('button');
+        cal.className = 'icon-btn';
+        cal.setAttribute('aria-label', 'Add to calendar');
+        cal.innerHTML = CAL_SVG;
+        cal.addEventListener('click', function () { downloadICS(t); });
+        li.appendChild(cal);
+      }
+
+      var del = document.createElement('button');
+      del.className = 'icon-btn del';
+      del.setAttribute('aria-label', 'Delete task');
+      del.innerHTML = X_SVG;
+      del.addEventListener('click', function () { remove(t.id); });
       li.appendChild(del);
+
       listEl.appendChild(li);
     });
   }
 
+  function renderAll() { render(); }
+
+  // ---- task ops ----
   function toggle(id) {
     tasks = tasks.map(function (t) {
-      return t.id === id ? { id: t.id, text: t.text, done: !t.done } : t;
+      return t.id === id ? { id: t.id, text: t.text, done: !t.done, date: t.date, time: t.time } : t;
     });
     save(); render();
   }
-
   function remove(id) {
     tasks = tasks.filter(function (t) { return t.id !== id; });
     save(); render();
   }
-
   function addTask() {
     var v = input.value.trim();
     if (!v) return;
+    var date = dateInput.value || null;
+    var time = timeInput.value || null;
+    // if a time is set, or you're viewing another day, pin the task to that day
+    if (!date && (time || !isToday())) date = dateKey(selDate);
     tasks.unshift({
       id: Date.now().toString(36) + Math.random().toString(36).slice(2),
-      text: v, done: false
+      text: v, done: false, date: date, time: time
     });
     input.value = '';
+    dateInput.value = ''; timeInput.value = '';
+    schedPanel.classList.remove('open');
+    schedToggle.classList.remove('active');
+    // jump to the day the task went to
+    if (date) selDate = startOfDay(keyToDate(date));
     save(); render();
     input.focus();
   }
 
   document.getElementById('add-btn').addEventListener('click', addTask);
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') addTask();
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') addTask(); });
+
+  schedToggle.addEventListener('click', function () {
+    var open = schedPanel.classList.toggle('open');
+    schedToggle.classList.toggle('active', open);
+    if (open && !dateInput.value && !isToday()) dateInput.value = dateKey(selDate);
+  });
+  document.getElementById('sched-clear').addEventListener('click', function () {
+    dateInput.value = ''; timeInput.value = '';
   });
 
   clearBtn.addEventListener('click', function () {
-    tasks = tasks.filter(function (t) { return !t.done; });
+    var selK = dateKey(selDate);
+    tasks = tasks.filter(function (t) {
+      var onDay = !t.date || t.date === selK;
+      return !(onDay && t.done);
+    });
     save(); render();
   });
 
@@ -270,6 +548,73 @@
       render();
     });
   });
+
+  // ---- sharing ----
+  function encodeTasks(list) {
+    var minimal = list.map(function (t) { return [t.text, t.done ? 1 : 0, t.date || 0, t.time || 0]; });
+    var json = JSON.stringify(minimal);
+    return btoa(unescape(encodeURIComponent(json)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeTasks(str) {
+    var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var json = decodeURIComponent(escape(atob(b64)));
+    var minimal = JSON.parse(json);
+    if (!Array.isArray(minimal)) throw new Error('bad data');
+    return minimal.map(function (m) {
+      return {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+        text: String(m[0]).slice(0, 500),
+        done: !!m[1],
+        date: m[2] ? String(m[2]) : null,
+        time: m[3] ? String(m[3]) : null
+      };
+    });
+  }
+
+  document.getElementById('share-btn').addEventListener('click', function () {
+    if (tasks.length === 0) { toast('Nothing to share yet'); return; }
+    var url = location.origin + location.pathname + '#s=' + encodeTasks(tasks);
+    if (navigator.share) {
+      navigator.share({ title: 'My to-do list', url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(
+        function () { toast('Link copied — send it to anyone'); },
+        function () { prompt('Copy this link:', url); }
+      );
+    } else {
+      prompt('Copy this link:', url);
+    }
+  });
+
+  (function () {
+    var m = location.hash.match(/^#s=(.+)$/);
+    if (!m) return;
+    var incoming;
+    try { incoming = decodeTasks(m[1]); } catch (e) { return; }
+    if (!incoming.length) return;
+    var banner = document.getElementById('share-banner');
+    document.getElementById('share-banner-text').textContent =
+      'Someone shared a list with ' + incoming.length +
+      (incoming.length === 1 ? ' task.' : ' tasks.');
+    banner.hidden = false;
+    function closeBanner() {
+      banner.hidden = true;
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    document.getElementById('share-add').addEventListener('click', function () {
+      tasks = incoming.concat(tasks);
+      save(); render(); closeBanner();
+      toast('Added ' + incoming.length + ' task' + (incoming.length === 1 ? '' : 's'));
+    });
+    document.getElementById('share-replace').addEventListener('click', function () {
+      tasks = incoming;
+      save(); render(); closeBanner();
+      toast('List replaced');
+    });
+    document.getElementById('share-dismiss').addEventListener('click', closeBanner);
+  })();
 
   render();
 })();
